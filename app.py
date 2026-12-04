@@ -879,38 +879,32 @@ with st.sidebar:
 
     st.divider()
 
+    
     st.markdown(
         """
-        <div class="eg-section-label">
-            ENGINE CONFIGURATION
-        </div>
-
-        <div class="eg-config">
-
-            <div class="eg-config-row">
-                <span>Block size</span>
-                <span class="eg-config-value">4 KiB</span>
-            </div>
-
-            <div class="eg-config-row">
-                <span>Entropy threshold</span>
-                <span class="eg-config-value">7.5</span>
-            </div>
-
-            <div class="eg-config-row">
-                <span>Entropy delta</span>
-                <span class="eg-config-value">1.5</span>
-            </div>
-
-            <div class="eg-config-row">
-                <span>Polling interval</span>
-                <span class="eg-config-value">1s</span>
-            </div>
-
-        </div>
+<div class="eg-section-label">ENGINE CONFIGURATION</div>
+<div class="eg-config">
+<div class="eg-config-row">
+<span>Block size</span>
+<span class="eg-config-value">4 KiB</span>
+</div>
+<div class="eg-config-row">
+<span>Entropy threshold</span>
+<span class="eg-config-value">7.5</span>
+</div>
+<div class="eg-config-row">
+<span>Entropy delta</span>
+<span class="eg-config-value">1.5</span>
+</div>
+<div class="eg-config-row">
+<span>Polling interval</span>
+<span class="eg-config-value">1s</span>
+</div>
+</div>
         """,
         unsafe_allow_html=True,
     )
+
 
     st.markdown(
         """

@@ -354,3 +354,134 @@ h2, h3 {
 ::-webkit-scrollbar-thumb:hover {
     background: #14b8a6;
 }
+
+
+/* ==========================================
+   Final Sidebar Refinements
+   ========================================== */
+
+/* Reduce empty space above the sidebar */
+
+[data-testid="stSidebarHeader"] {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    min-height: 32px !important;
+}
+
+[data-testid="stSidebarUserContent"] {
+    padding-top: 0.25rem !important;
+    padding-bottom: 1rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+/* Compact sidebar spacing */
+
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: 0.65rem;
+}
+
+/* Brand spacing */
+
+.eg-brand {
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.eg-logo {
+    width: 42px;
+    height: 42px;
+}
+
+.eg-status {
+    padding: 10px 12px;
+    margin-bottom: 4px;
+}
+
+.eg-section-label {
+    margin-top: 8px;
+    margin-bottom: 6px;
+}
+
+/* Full-width navigation */
+
+[data-testid="stSidebar"] [data-testid="stRadio"],
+[data-testid="stSidebar"] [role="radiogroup"] {
+    width: 100% !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    align-items: stretch !important;
+    gap: 5px !important;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    width: 100% !important;
+    box-sizing: border-box;
+    min-height: 42px;
+    padding: 10px 14px;
+}
+
+/* Hide native radio indicators */
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label > div:first-child:not(
+    [data-testid="stMarkdownContainer"]
+) {
+    display: none !important;
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label > span:first-child {
+    display: none !important;
+}
+
+/* Preserve keyboard navigation */
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label input {
+    position: absolute !important;
+    opacity: 0 !important;
+    width: 1px !important;
+    height: 1px !important;
+}
+
+/* Stronger active navigation glow */
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label:has(input:checked) {
+    background: linear-gradient(
+        90deg,
+        rgba(52, 211, 153, 0.16),
+        rgba(52, 211, 153, 0.035)
+    );
+
+    border-left: 3px solid #34d399;
+
+    box-shadow:
+        -2px 0 10px rgba(52, 211, 153, 0.25),
+        inset 4px 0 14px rgba(52, 211, 153, 0.05);
+}
+
+/* Reduce divider spacing */
+
+[data-testid="stSidebar"] hr {
+    margin-top: 10px !important;
+    margin-bottom: 10px !important;
+}
+
+/* Compact configuration panel */
+
+.eg-config {
+    padding: 8px 12px;
+}
+
+.eg-config-row {
+    padding: 9px 0;
+    font-size: 12px;
+}
+
+.eg-footer {
+    font-size: 10px;
+    line-height: 1.7;
+}
