@@ -243,7 +243,7 @@ def overview():
 
             st.plotly_chart(
                 style_chart(fig),
-                use_container_width=True,
+                width="stretch",
             )
 
             st.caption(
@@ -277,7 +277,7 @@ def overview():
 
             st.plotly_chart(
                 style_chart(fig),
-                use_container_width=True,
+                width="stretch",
             )
 
     st.subheader("Recent Security Events")
@@ -293,7 +293,7 @@ def overview():
 
         st.dataframe(
             events[columns].tail(10).iloc[::-1],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -382,7 +382,7 @@ def live_event_feed():
 
     st.dataframe(
         filtered[columns].iloc[::-1],
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -523,14 +523,14 @@ def file_analysis():
 
     st.plotly_chart(
         style_chart(fig),
-        use_container_width=True,
+        width="stretch",
     )
 
     st.subheader("Block Analysis Details")
 
     st.dataframe(
         blocks,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -621,7 +621,7 @@ def evaluation():
 
             st.plotly_chart(
                 style_chart(fig),
-                use_container_width=True,
+                width="stretch",
             )
 
             st.subheader("Confusion Matrix Counts")
@@ -639,14 +639,14 @@ def evaluation():
 
             st.dataframe(
                 matrix,
-                use_container_width=True,
+                width="stretch",
             )
 
             st.subheader("Controlled Test Scenarios")
 
             st.dataframe(
                 detection,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
 
@@ -687,7 +687,7 @@ def evaluation():
 
                 st.plotly_chart(
                     style_chart(fig),
-                    use_container_width=True,
+                    width="stretch",
                 )
 
             with right:
@@ -701,12 +701,12 @@ def evaluation():
 
                 st.plotly_chart(
                     style_chart(fig),
-                    use_container_width=True,
+                    width="stretch",
                 )
 
             st.dataframe(
                 benchmark,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
 
@@ -729,7 +729,7 @@ def evaluation():
 
             st.dataframe(
                 display,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
 
@@ -751,7 +751,7 @@ def evaluation():
         else:
             st.dataframe(
                 samples,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
 
@@ -769,7 +769,7 @@ def evaluation():
 
             st.plotly_chart(
                 style_chart(fig),
-                use_container_width=True,
+                width="stretch",
             )
 
 
