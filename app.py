@@ -35,28 +35,24 @@ RISK_COLORS = {
 }
 
 
-st.markdown(
-    """
-    <style>
-    .block-container {
-        padding-top: 2rem;
-        padding-bottom: 2rem;
-    }
+def load_styles():
+    """Load the EntropyGuard design system."""
 
-    [data-testid="stMetric"] {
-        background-color: #131E30;
-        border: 1px solid #263449;
-        border-radius: 12px;
-        padding: 18px;
-    }
+    css_path = (
+        Path(__file__).resolve().parent
+        / "assets"
+        / "styles.css"
+    )
 
-    [data-testid="stSidebar"] {
-        border-right: 1px solid #263449;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+    css = css_path.read_text(encoding="utf-8")
+
+    st.markdown(
+        f"<style>{css}</style>",
+        unsafe_allow_html=True,
+    )
+
+
+load_styles()
 
 
 def load_csv(filename):
@@ -78,16 +74,52 @@ def load_csv(filename):
         return pd.DataFrame()
 
 
+
 def style_chart(fig):
-    """Apply consistent chart styling."""
+    """Apply the EntropyGuard chart design system."""
 
     fig.update_layout(
         template="plotly_dark",
-        paper_bgcolor="#0B1120",
-        plot_bgcolor="#131E30",
-        font_color="#E2E8F0",
-        margin=dict(l=20, r=20, t=45, b=20),
+        paper_bgcolor="#111C2C",
+        plot_bgcolor="#111C2C",
+
+        font=dict(
+            family="Arial, sans-serif",
+            color="#94A3B8",
+            size=12,
+        ),
+
+        title_font=dict(
+            size=16,
+            color="#E2E8F0",
+        ),
+
+        margin=dict(
+            l=25,
+            r=25,
+            t=45,
+            b=25,
+        ),
+
         legend_title_text="",
+
+        hoverlabel=dict(
+            bgcolor="#172638",
+            bordercolor="#34D399",
+            font_color="#E2E8F0",
+        ),
+    )
+
+    fig.update_xaxes(
+        gridcolor="#243347",
+        linecolor="#243347",
+        zerolinecolor="#243347",
+    )
+
+    fig.update_yaxes(
+        gridcolor="#243347",
+        linecolor="#243347",
+        zerolinecolor="#243347",
     )
 
     return fig
@@ -203,7 +235,7 @@ def overview():
                 y=7.5,
                 line_dash="dash",
                 line_color="#EF4444",
-                annotation_text="7.5 threshold",
+                annotation_text="7.5 reference",
             )
 
             fig.update_yaxes(range=[0, 8.5])
@@ -215,8 +247,9 @@ def overview():
             )
 
             st.caption(
-                "The threshold is applied to maximum block "
-                "entropy by the absolute detector."
+                "The dashed line is a visual reference. "
+                "The absolute detector uses maximum block entropy, "
+                "not average entropy."
             )
 
     with right:
@@ -786,37 +819,130 @@ def about():
     )
 
 
+
 with st.sidebar:
-    st.title("🛡️ EntropyGuard")
 
-    st.caption("Security Monitoring Prototype")
+    st.markdown(
+        """
+        <div class="eg-brand">
+            <div class="eg-logo">
+                <svg width="26" height="26"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="#34d399"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-11V5
+                             l-8-3-8 3v6
+                             c0 7 8 11 8 11z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </div>
+            <div>
+                <div class="eg-brand-name">
+                    EntropyGuard
+                </div>
+                <div class="eg-brand-subtitle">
+                    THREAT INTELLIGENCE
+                </div>
+            </div>
+        </div>
 
-    st.divider()
+        <div class="eg-status">
+            <span class="eg-status-dot"></span>
+            Detection engine ready
+        </div>
+
+        <div class="eg-section-label">
+            WORKSPACE
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    navigation = {
+        "Overview": "◈   Overview",
+        "Live Events": "ϟ   Live Events",
+        "File Analyzer": "⌕   File Analyzer",
+        "Evaluation": "▥   Evaluation",
+        "About": "ⓘ   About",
+    }
 
     page = st.radio(
         "Navigation",
-        [
-            "Overview",
-            "Live Events",
-            "File Analyzer",
-            "Evaluation",
-            "About",
-        ],
+        options=list(navigation.keys()),
+        format_func=lambda item: navigation[item],
+        label_visibility="collapsed",
+        key="main_navigation",
     )
 
     st.divider()
 
-    st.markdown("**Detection Engine**")
-    st.caption("Shannon entropy + baseline comparison")
+    st.markdown(
+        """
+        <div class="eg-section-label">
+            ENGINE CONFIGURATION
+        </div>
 
-    st.markdown("**Default Configuration**")
-    st.caption("Block size: 4096 bytes")
-    st.caption("Entropy threshold: 7.5")
-    st.caption("Increase threshold: 1.5")
+        <div class="eg-config">
+
+            <div class="eg-config-row">
+                <span>Block size</span>
+                <span class="eg-config-value">4 KiB</span>
+            </div>
+
+            <div class="eg-config-row">
+                <span>Entropy threshold</span>
+                <span class="eg-config-value">7.5</span>
+            </div>
+
+            <div class="eg-config-row">
+                <span>Entropy delta</span>
+                <span class="eg-config-value">1.5</span>
+            </div>
+
+            <div class="eg-config-row">
+                <span>Polling interval</span>
+                <span class="eg-config-value">1s</span>
+            </div>
+
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        """
+        <div class="eg-section-label">
+            DETECTION METHOD
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.caption(
+        "Shannon entropy with baseline-aware "
+        "block comparison."
+    )
 
     st.divider()
 
-    st.caption("Information Security | Semester Project")
+    st.markdown(
+        """
+        <div class="eg-footer">
+            <span class="eg-version">
+                ENTROPYGUARD V1.0
+            </span>
+            <br>
+            Information Security Project
+            <br>
+            Riphah International University
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
 
 
 if page == "Overview":

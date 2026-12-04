@@ -1,0 +1,356 @@
+
+/* ==========================================
+   EntropyGuard — Cybersecurity Design System
+   ========================================== */
+
+:root {
+    --eg-bg: #080e19;
+    --eg-panel: #111c2c;
+    --eg-border: #243347;
+    --eg-green: #34d399;
+    --eg-teal: #14b8a6;
+    --eg-text: #e2e8f0;
+    --eg-muted: #94a3b8;
+}
+
+/* Application background */
+
+.stApp {
+    background: var(--eg-bg);
+}
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1600px;
+}
+
+/* Typography */
+
+h1, h2, h3 {
+    letter-spacing: -0.7px;
+}
+
+h1 {
+    font-weight: 750 !important;
+}
+
+h2, h3 {
+    font-weight: 650 !important;
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background: linear-gradient(
+        180deg,
+        #111c2c 0%,
+        #0c1523 100%
+    );
+    border-right: 1px solid #243347;
+}
+
+[data-testid="stSidebarUserContent"] {
+    padding: 1.5rem 1rem;
+}
+
+/* Brand */
+
+.eg-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0 20px;
+}
+
+.eg-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: #103d35;
+    border: 1px solid #24765f;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(52, 211, 153, 0.12);
+}
+
+.eg-brand-name {
+    color: #f1f5f9;
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -0.6px;
+}
+
+.eg-brand-subtitle {
+    color: #94a3b8;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-top: 3px;
+}
+
+/* Engine status */
+
+.eg-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: rgba(16, 185, 129, 0.07);
+    border: 1px solid rgba(52, 211, 153, 0.18);
+    border-radius: 9px;
+    color: #6ee7b7;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.eg-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 10px #34d399;
+}
+
+/* Sidebar section headings */
+
+.eg-section-label {
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    margin: 12px 0 8px;
+}
+
+/* Navigation */
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 12px 14px;
+    margin: 0;
+    border: 1px solid transparent;
+    border-left: 3px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label p {
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+    transition: color 0.2s ease;
+}
+
+/* Hide standard radio circle */
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label > div:first-child {
+    display: none;
+}
+
+/* Hover effect */
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: rgba(52, 211, 153, 0.06);
+    border-color: rgba(52, 211, 153, 0.12);
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover p {
+    color: #e2e8f0;
+}
+
+/* Active navigation item */
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label:has(input:checked) {
+    background: linear-gradient(
+        90deg,
+        rgba(52, 211, 153, 0.17),
+        rgba(52, 211, 153, 0.035)
+    );
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    border-left: 3px solid #34d399;
+    box-shadow:
+        -3px 0 12px rgba(52, 211, 153, 0.18),
+        inset 5px 0 18px rgba(52, 211, 153, 0.04);
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label:has(input:checked) p {
+    color: #6ee7b7 !important;
+    font-weight: 650;
+}
+
+[data-testid="stSidebar"]
+[role="radiogroup"] label:focus-within {
+    outline: 1px solid #34d399;
+    outline-offset: 2px;
+}
+
+/* Configuration panel */
+
+.eg-config {
+    background: rgba(8, 14, 25, 0.45);
+    border: 1px solid #243347;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.eg-config-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 0;
+    font-size: 12px;
+    color: #94a3b8;
+    border-bottom: 1px solid #1e293b;
+}
+
+.eg-config-row:last-child {
+    border-bottom: none;
+}
+
+.eg-config-value {
+    font-family: monospace;
+    color: #6ee7b7;
+    font-weight: 600;
+}
+
+/* Metric cards */
+
+[data-testid="stMetric"] {
+    background: linear-gradient(
+        135deg,
+        #142132,
+        #101a29
+    );
+    border: 1px solid #243347;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    transition: all 0.2s ease;
+}
+
+[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    border-color: rgba(52, 211, 153, 0.4);
+    box-shadow: 0 5px 22px rgba(16, 185, 129, 0.08);
+}
+
+[data-testid="stMetricLabel"] {
+    color: #94a3b8;
+}
+
+[data-testid="stMetricValue"] {
+    font-weight: 650;
+    letter-spacing: -1px;
+}
+
+/* Charts */
+
+[data-testid="stPlotlyChart"] {
+    border: 1px solid #243347;
+    border-radius: 12px;
+    padding: 8px;
+    background: #111c2c;
+    overflow: hidden;
+}
+
+/* Tables */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid #243347;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Buttons */
+
+.stButton button,
+.stDownloadButton button {
+    background: #103d35;
+    color: #6ee7b7;
+    border: 1px solid #24765f;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.stButton button:hover,
+.stDownloadButton button:hover {
+    background: #145344;
+    color: #a7f3d0;
+    border-color: #34d399;
+    box-shadow: 0 0 14px rgba(52, 211, 153, 0.15);
+}
+
+/* Tabs */
+
+[data-baseweb="tab-list"] {
+    gap: 12px;
+    border-bottom: 1px solid #243347;
+}
+
+[data-baseweb="tab"] {
+    padding: 12px 16px;
+    border-radius: 7px 7px 0 0;
+    color: #94a3b8;
+}
+
+[data-baseweb="tab"][aria-selected="true"] {
+    background: rgba(52, 211, 153, 0.07);
+    color: #34d399;
+}
+
+/* Alerts */
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+/* Sidebar footer */
+
+.eg-footer {
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.eg-version {
+    color: #34d399;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #14b8a6;
+}
