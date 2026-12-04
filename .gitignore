@@ -1,0 +1,37 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated logs
+logs/*.csv
+logs/*.json
+logs/*.log
+
+# Environment variables
+.env
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+Thumbs.db
+.DS_Store
+
+# Assignment document
+CS 7-1-IS Semester Project v3.pdf
+
+# Generated monitoring demonstration files
+demo/monitored/
+
+# Generated experimental dataset
+demo/samples/
