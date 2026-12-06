@@ -279,13 +279,6 @@ No real ransomware is executed, distributed or included.
 - Semester: 7th
 - Project: Ransomware Detection Using Entropy
 
-## AI Assistance
-
-ChatGPT was used to assist with implementation guidance,
-debugging, testing, documentation and conceptual explanations.
-
-Experimental results were obtained by executing the project
-on the development laptop.
 
 ## Disclaimer
 
